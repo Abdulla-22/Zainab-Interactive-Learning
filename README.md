@@ -1,161 +1,129 @@
-## Smart Road
+# منصة زينب للتعلم التفاعلي
 
-### Objectives
+**المدرسة:** مدرسة زينب الإعدادية للبنات\
+**الصف:** الثالث الإعدادي\
+**الفصل الدراسي:** الأول\
+**اسم الملف الرئيسي:** `Zainab-Interactive-Learning.html`
 
-Do you remember the [`road_intersection`](https://public.01-edu.org/subjects/road_intersection/) raid done in the Rust Piscine? Well, you will have to create another traffic control strategy and its simulation. However, it will have to be done without traffic lights and with a smart intersection management strategy this time.
+## نبذة عن المشروع
 
-Overused intersections might lead to severe traffic jams on multiple roads, which wastes drivers' time and money and causes unnecessary air pollution. Additionally, according to a study from the National Highway Traffic Safety Administration in the U.S., it is reported that about 96% of the intersection-related crashes had critical reasons to be the driver's fault, such as inadequate surveillance, false assumption of other actions, and turns with an obstructed view.
+منصة تعليمية تفاعلية تجمع منصات دروس الرياضيات والعلوم في صفحة واحدة،
+لتسهيل وصول الطالبات إلى الدروس والأنشطة والمختبرات الافتراضية من خلال
+واجهة عربية تدعم اتجاه الكتابة من اليمين إلى اليسار (RTL).
 
-[Autonomous vehicles](https://en.wikipedia.org/wiki/Self-driving_car) (AVs) are a promising solution to traffic accidents. An optimistic prediction is that AVs will be publicly available in the next decade, and thus traffic issues related to autonomous vehicles are also being extensively investigated.
+تم دمج صفحات الدروس وأكواد HTML وCSS وJavaScript داخل ملف HTML واحد.
+لذلك لا يحتاج تشغيل المنصة إلى مجلدات إضافية أو ملفات JavaScript وCSS
+منفصلة.
 
-Current intersection management strategies, such as the traditional traffic lights and other more advanced methods, are designed exclusively for human drivers. With the rapid development of AVs, new traffic strategies must be taken into account.
-This is where you come in. You will have to create this new traffic strategy algorithm so that AVs can pass an intersection without any collisions and with a minimum of traffic congestion.
+يحتوي الملف على **42 صفحة HTML مدمجة**، تشمل نسخًا إضافية لبعض الدروس
+ومراجعة شاملة للرياضيات. ويعرض فهرس المنصة 40 درسًا موزعة على المادتين،
+مع منصات مرفقة لـ35 درسًا. تظهر الدروس التي لم تُرفق لها منصة في الفهرس
+دون رابط تشغيل.
 
-### Instructions
+## المواد والفصول
 
-#### **Intersection**
+### الرياضيات
 
-There are various shapes of intersections, we will focus on the widely seen cross intersection, where each lane has a different route:
+تتضمن المادة خمسة فصول:
 
-- `r`, turning right
-- `s`, straight ahead
-- `l`, turning left
+1.  الدوال الخطية.
+2.  المتباينات الخطية وأنظمة المعادلات.
+3.  الإحصاء والاحتمال.
+4.  الهندسة والاستدلال المكاني.
+5.  المثلثات والتطابق.
 
-```console
-               |   |   |   |   |   |   |
-               |   |   |   |   |   |   |
-               |   |   |   |   |   |   |
-               |r  | s | l |   |   |   |
-_______________| ← | ↓ | → |   |   |   |________________
-                           |            ↑ r
-_______________            |            ________________
-                           |            ← s
-_______________            |            ________________
-                           |            ↓ l
-___________________________|____________________________
-           l ↑             |
-_______________            |            ________________
-           s →             |
-_______________            |            ________________
-           r ↓             |
-_______________            |            ________________
-               |   |   |   | ← | ↑ | → |
-               |   |   |   | l | s | r |
-               |   |   |   |   |   |   |
-               |   |   |   |   |   |   |
-               |   |   |   |   |   |   |
-               |   |   |   |   |   |   |
-```
+كما تتضمن المنصة مراجعة شاملة لمادة الرياضيات.
 
-The simplicity of this intersection is that each lane has only one outgoing direction, that is, the route of the vehicle in the
-intersection area can only be represented by the corresponding lane.
+### العلوم
 
----
+تتضمن المادة خمسة فصول:
 
-#### **Vehicles**
+1.  الكهرباء التيارية.
+2.  تركيب الذرة.
+3.  الجدول الدوري للعناصر.
+4.  أنشطة وعمليات حيوية في الخلية.
+5.  الزلازل والبراكين.
 
-```console
-  ______
- /|_||_\`.__
-=`-(_)--(_)-'
-```
+## خصائص المنصة
 
-As stated above you will be considering that all vehicles are autonomous (AVs), also known as self-driving cars.
-You will have to implement the physics for this type of vehicles by taking into account the following rules :
+-   واجهة رئيسية لاختيار مادة الرياضيات أو العلوم.
+-   عرض الفصول والدروس بصورة منظمة.
+-   البحث عن الدروس والفصول.
+-   تصفية الفهرس لعرض جميع الدروس أو الدروس التي تتوفر لها منصات فقط.
+-   فتح الدروس داخل نافذة عرض مدمجة دون مغادرة الصفحة الرئيسية.
+-   دعم المحتوى التفاعلي الموجود في صفحات الدروس، مثل الأنشطة
+    والاختبارات والمختبرات الافتراضية والرسومات التوضيحية، بحسب محتوى كل
+    درس.
+-   إمكانية تحديد الدروس التي تمت مراجعتها.
+-   حفظ علامات المراجعة في تخزين المتصفح المحلي.
+-   تصميم متجاوب مع شاشات الكمبيوتر والهواتف والأجهزة اللوحية.
+-   واجهة عربية باتجاه RTL.
 
-1. AVs driving on a lane with a **given route** must follow the direction of that route; the AVs can't change lanes or routes.
+## طريقة التشغيل
 
-2. AVs must have at least 3 different velocities. Therefore the **smart intersection system** can control the velocity of the vehicle.\
-   This will be the way of controlling the current velocity/time/distance (depending on the algorithm you implement) of the AVs.
+### على الكمبيوتر
 
-3. Each AV must respect a safety distance from other AVs.\
-   If a vehicle is driving at a high velocity and encounters another vehicle, it must detect that vehicle and keep a safe distance from it. It should not collide!
-   You are free to decide the safety distance, but it must be a strictly positive value.
+1.  نزّل ملف `Zainab-Interactive-Learning.html` واحفظه على الجهاز.
+2.  افتح الملف بالنقر المزدوج عليه، أو اختر **Open with**.
+3.  استخدم متصفحًا حديثًا مثل Google Chrome أو Microsoft Edge أو Mozilla
+    Firefox.
+4.  اختر المادة ثم الفصل والدرس المطلوب.
 
-4. Other vehicles, such as emergency vehicles, are not considered in this project.
+### على الهاتف أو الآيباد
 
-5. You must implement physics for the vehicle, such as `velocity = distance / time`. Each vehicle must have a :
+1.  نزّل ملف HTML واحفظه في تطبيق **الملفات (Files)** على iPhone أو iPad،
+    أو في مجلد التنزيلات على Android.
+2.  افتح الملف باستخدام متصفح يدعم تشغيل JavaScript.
+3.  إذا فتح الملف في معاينة تطبيق المراسلة أو في معاينة الملفات ولم تعمل
+    الأزرار، احفظه أولًا على الجهاز ثم افتحه من المتصفح.
+4.  اختر المادة والدرس المطلوب.
 
-- `time`: the time that the AV takes to leave the intersection
-- `distance`: the distance that the AV takes to leave the intersection
-- `velocity`: the speed of the AV at the current time
+> قد تختلف طريقة فتح ملفات HTML المحلية حسب نظام التشغيل والمتصفح. بعض
+> تطبيقات المراسلة ومعاينات الملفات لا تشغّل JavaScript أو المحتوى المضمّن
+> بصورة كاملة. عند حدوث ذلك، استخدم متصفحًا يدعم ملفات HTML المحلية أو
+> استضف الملف على موقع آمن (HTTPS).
 
----
+## العمل دون إنترنت
 
-#### **Animation**
+صفحات الدروس وأكواد التنسيق والبرمجة مضمّنة داخل ملف HTML، ولا تعتمد
+المنصة على ملفات JavaScript أو CSS خارجية. لذلك يمكن استخدام المحتوى
+المضمّن دون اتصال بالإنترنت، بشرط أن يسمح المتصفح بتشغيل JavaScript وفتح
+المحتوى المحلي.
 
-Animation is required for this project. You will have to find some assets for the vehicles and roads. Here are some assets for this:
+قد تحتاج الروابط الخارجية، مثل رابط دليل الدروس في البوابة التعليمية،
+إلى اتصال بالإنترنت.
 
-- [limezu](https://limezu.itch.io/)
-- [finalbossblue](http://finalbossblues.com/timefantasy/free-graphics/).
-- [mobilegamegraphics](https://mobilegamegraphics.com/product-category/all_products/freestuff/).
-- [spriters-resource](https://www.spriters-resource.com/).
+## حفظ التقدم والخصوصية
 
-Animation is not just rendering an image into the canvas. By using assets, you get to decide your "world coordinate system" for the rendered image and therefore you create your own animation. But this is not enough. Basically, you must animate while moving.
+-   تُحفظ علامات «راجعتُ الدرس» في التخزين المحلي للمتصفح على الجهاز الذي
+    استُخدم.
+-   بيانات التقدم ليست جزءًا من الملف ولا تنتقل تلقائيًا عند إرسال الملف
+    إلى شخص آخر.
+-   قد تختلف بيانات التقدم بين المتصفحات أو الأجهزة، وقد تُحذف عند مسح
+    بيانات المتصفح.
+-   لا تتطلب المنصة إنشاء حساب لتصفح الفهرس وتشغيل الصفحات المرفقة.
 
-A simple example of movement animation is imagining a vehicle with a route of `r`. This means that the vehicle arrives at the
-intersection and turns right. If we render just an image of the vehicle facing down and it arrives to the point of turning, the rendered image
-will continue to be facing down and not right, like it should.
+## ملاحظات تقنية
 
-Concluding, you must animate the vehicle while moving, manipulating the image so that it appears that the vehicle is turning.
+المنصة ملف HTML مستقل يتضمن:
 
----
+-   **HTML:** هيكل الصفحة والفهرس ونافذة عرض الدروس.
+-   **CSS:** تنسيق الواجهة والتصميم المتجاوب.
+-   **JavaScript:** التنقل بين المواد والفصول، البحث والتصفية، فتح صفحات
+    الدروس، وحفظ علامات المراجعة.
+-   **بيانات الدروس:** صفحات HTML المضمّنة داخل بيانات JSON في الملف،
+    وتُعرض داخل إطار مدمج باستخدام `srcdoc`.
 
-#### **Commands**
+لا يلزم تثبيت برامج أو مكتبات إضافية لتشغيل المنصة في متصفح متوافق.
 
-You will have to implement several commands so that the simulation can be well tested. The commands to be implemented are the following :
+## مشاركة المنصة
 
-1. The creation of vehicles must be done using the keyboard events. It must be able to randomly generate vehicles with different routes. The keys to be used are the following :
+لمشاركة المنصة مع الطالبات أو المعلمات:
 
-- `Arrow Up`, generate vehicles from south to north.
-- `Arrow Down`, generate vehicles from north to south.
-- `Arrow Right`, generate vehicles from west to east.
-- `Arrow Left`, generate vehicles from east to west.
+1.  أرسل ملف `Zainab-Interactive-Learning.html` فقط.
+2.  اطلب من المستلمة تنزيل الملف على جهازها.
+3.  افتحي الملف باستخدام متصفح حديث، وليس من معاينة الرسائل إذا لم تعمل
+    التفاعلات.
 
-2. It must also be possible to use the key `R` to continually generate random vehicles (using the game loop).
-
-3. The `Esc` key must finish the simulation and generate a window with all statistics (you can see more about the statistics in the below section).
-
-4. When spamming the same key, the vehicles should not be generated all at the same time. In other words, the vehicles should not be created on top of each other.
-
----
-
-#### **Statistics**
-
-Your program must be able to generate statistics, as stated above. These must be displayed in a window, right after the user tries to exit the simulation.
-
-The statistics must include:
-
-- Max number of vehicles that passed the intersection
-- Max velocity of all vehicles (Display the fastest speed achieved)
-- Min velocity of all vehicles (Display the slowest speed reached)
-- Max time that the vehicles took to pass the intersection (for all vehicles, display the one that took more time)
-- Min time that the vehicles took to pass the intersection (for all vehicles, display the one that took less time)
-  - The time starts to count whenever the vehicle is detected by the **smart intersection algorithm** until the end of the intersection, which is when the vehicle is removed from the canvas.
-- Close calls, this is when both vehicles pass each other with a violation of the safe distance.
-
----
-
-### Example
-
-You can see an example [here](https://youtu.be/_z8WDX_YS9k).
-
----
-
-### Bonus
-
-You can implement the following optional features:
-
-- Create your own assets for the animation of the vehicles
-- Add more statistics
-- Consider acceleration and deceleration on the physics of your game. That means that the cars don't change automatically of speed (e.g. different cars can take different times to change from 50 to 10 depending on how good the brakes are)
-
-This project will help you learn about:
-
-- Rust programming language
-- [sdl2](https://docs.rs/sdl2/0.34.3/sdl2/)
-- Animation
-- Algorithm
-- Mathematics
-- Events
-# Zainab-Interactive-Learning
+**مهم:** يجب إرسال ملف HTML نفسه كمرفق؛ لا يكفي إرسال اختصار أو رابط
+محلي إلى الملف الموجود على جهاز آخر.
